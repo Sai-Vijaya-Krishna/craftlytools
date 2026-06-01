@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Craftly — Free Tools for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EE;--surface:#FFFFFF;--surface2:#F0EDE6;--surface3:#E8E4DB;
+  --border:#E2DDD4;--border2:#CCC8BE;
+  --text:#1C1A16;--text2:#6B6760;--text3:#A09C95;--text4:#C8C4BC;
+  --accent:#5B3FE8;--accent-light:#EDEAFD;--accent-mid:#C4BAFF;
+  --amber:#C97B0A;--amber-light:#FEF5E7;
+  --green:#1A7F4B;--green-light:#E8F7EF;
+  --rose:#C0284A;--rose-light:#FDEEF2;
+  --r:10px;--r-lg:16px;--r-xl:22px;
+  --nav:60px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+[data-dark]{
+  --bg:#131210;--surface:#1D1C18;--surface2:#252420;--surface3:#2D2B27;
+  --border:#33312C;--border2:#464340;
+  --text:#F0EDE6;--text2:#9A9590;--text3:#6B6760;--text4:#464340;
+  --accent-light:#2A2060;--accent-mid:#4535B0;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .2s,color .2s;font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:var(--font)}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;backdrop-filter:blur(16px)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;height:var(--nav);display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.logo-mark{width:32px;height:32px;background:var(--accent);border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.logo-mark svg{width:18px;height:18px;fill:white}
+.logo-name{display:flex;align-items:baseline;gap:1px}
+.logo-craft{color:var(--text)}
+.logo-ly{color:var(--accent)}
+.nav-search{flex:1;max-width:340px;margin:0 16px;position:relative}
+.nav-search input{width:100%;padding:8px 14px 8px 36px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);font-size:.85rem;color:var(--text);outline:none;transition:all .18s}
+.nav-search input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(91,63,232,.1)}
+.nav-search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text3);fill:none;pointer-events:none}
+.search-drop{position:absolute;top:calc(100%+6px);left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:0 8px 32px rgba(0,0,0,.12);display:none;z-index:300;overflow:hidden;max-height:340px;overflow-y:auto}
+.search-drop.open{display:block}
+.sd-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border)}
+.sd-item:last-child{border-bottom:none}
+.sd-item:hover{background:var(--accent-light)}
+.sd-icon{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.sd-icon svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sd-name{font-size:.85rem;font-weight:600}
+.sd-cat{font-size:.72rem;color:var(--text3);margin-left:auto;padding:2px 8px;background:var(--surface2);border-radius:100px}
+.sd-empty{padding:16px;text-align:center;color:var(--text3);font-size:.85rem}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-link{padding:6px 11px;border-radius:var(--r);font-size:.83rem;font-weight:500;color:var(--text2);transition:all .15s;cursor:pointer}
+.nav-link:hover{background:var(--surface2);color:var(--text)}
+.nav-link.active{background:var(--accent-light);color:var(--accent)}
+.nav-end{display:flex;align-items:center;gap:6px;margin-left:8px}
+.icon-btn{width:34px;height:34px;border-radius:var(--r);border:1.5px solid var(--border);background:var(--surface);color:var(--text2);display:grid;place-items:center;transition:all .15s;flex-shrink:0;cursor:pointer}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none}
+
+/* HERO */
+.hero{padding:56px 20px 48px;text-align:center;max-width:720px;margin:0 auto}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;background:var(--accent-light);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:18px;border:1px solid var(--accent-mid)}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:460px;margin:0 auto 28px;line-height:1.7}
+.hero-search{max-width:520px;margin:0 auto 22px;position:relative}
+.hero-search input{width:100%;padding:14px 20px 14px 48px;border:2px solid var(--border);border-radius:var(--r-xl);background:var(--surface);font-size:.95rem;color:var(--text);outline:none;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.hero-search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(91,63,232,.1)}
+.hero-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--text3);fill:none;pointer-events:none}
+.hero-search .search-drop{top:calc(100%+8px)}
+.hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.hero-pill{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface);font-size:.78rem;font-weight:500;color:var(--text2)}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* STATS */
+.stats{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-n{font-size:1.4rem;font-weight:800;color:var(--accent)}
+.stat-l{font-size:.72rem;color:var(--text3);margin-top:1px}
+
+/* PAGE */
+.page{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+
+/* SECTION */
+.sec{margin-bottom:48px}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+.sec-title{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.sec-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.see-all{font-size:.82rem;font-weight:500;color:var(--accent);padding:4px 10px;border-radius:var(--r);border:1px solid transparent;transition:all .15s;cursor:pointer}
+.see-all:hover{background:var(--accent-light);border-color:var(--accent-mid)}
+
+/* CAT CARDS */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cat-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:22px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.cat-card.c-img:hover{border-color:var(--accent)}
+.cat-card.c-txt:hover{border-color:var(--amber)}
+.cat-card.c-calc:hover{border-color:var(--green)}
+.cat-card.c-dev:hover{border-color:var(--rose)}
+.cat-icon-wrap{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.cat-icon-wrap svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-img .cat-icon-wrap{background:var(--accent-light);stroke:var(--accent)}
+.c-txt .cat-icon-wrap{background:var(--amber-light);stroke:var(--amber)}
+.c-calc .cat-icon-wrap{background:var(--green-light);stroke:var(--green)}
+.c-dev .cat-icon-wrap{background:var(--rose-light);stroke:var(--rose)}
+.cat-card h2{font-size:1rem;font-weight:700;margin-bottom:4px}
+.cat-card p{font-size:.82rem;color:var(--text2);margin-bottom:12px;line-height:1.5}
+.cat-pills{display:flex;flex-wrap:wrap;gap:4px}
+.cat-pill{font-size:.7rem;padding:3px 9px;border-radius:100px;background:var(--surface2);border:1px solid var(--border);color:var(--text3);transition:all .2s}
+.cat-card:hover .cat-pill{border-color:var(--border2)}
+.cat-count{position:absolute;top:18px;right:18px;font-size:.7rem;font-weight:700;color:var(--text4)}
+
+/* TOOL CARDS — new horizontal compact style */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.tc{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:14px;cursor:pointer;transition:all .18s;display:flex;gap:11px;align-items:flex-start;position:relative}
+.tc:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-1px)}
+.tc-icon{width:34px;height:34px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;transition:transform .18s}
+.tc:hover .tc-icon{transform:scale(1.1)}
+.tc-icon svg{width:17px;height:17px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc-body h3{font-size:.85rem;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-body p{font-size:.73rem;color:var(--text2);line-height:1.4}
+.tc-badge{position:absolute;top:8px;right:8px;font-size:.63rem;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:.02em}
+.tc-badge.hot{background:#fff0f3;color:#c0284a;border:1px solid #ffc4d0}
+.tc-badge.new{background:var(--green-light);color:var(--green);border:1px solid #a3e6c3}
+[data-dark] .tc-badge.hot{background:#3a0d17;color:#f28fa6;border-color:#7a2038}
+[data-dark] .tc-badge.new{background:#0a2e1e;color:#4ad890;border-color:#1a6b40}
+
+/* POPULAR ROW */
+.pop-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+
+/* QUICK ACCESS DOCK */
+.dock{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.dock-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);flex-shrink:0;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.dock-label svg{width:13px;height:13px;stroke:var(--text3);fill:none}
+.dock-items{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.dock-item{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface2);font-size:.76rem;font-weight:500;color:var(--text);cursor:pointer;transition:all .15s}
+.dock-item:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.dock-item svg{width:12px;height:12px;fill:none;stroke-width:2;stroke:currentColor;flex-shrink:0}
+.dock-clear{font-size:.72rem;color:var(--text4);cursor:pointer;white-space:nowrap;flex-shrink:0;padding:3px 7px;border-radius:var(--r);transition:color .15s;border:1px solid transparent}
+.dock-clear:hover{color:var(--rose);border-color:var(--rose)}
+
+/* FEATURED BANNER */
+.feat-banner{background:linear-gradient(135deg,var(--accent-light) 0%,var(--surface) 100%);border:1.5px solid var(--accent-mid);border-radius:var(--r-xl);padding:20px 24px;margin-bottom:14px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s}
+.feat-banner:hover{box-shadow:0 4px 20px rgba(91,63,232,.12);transform:translateY(-1px)}
+.feat-icon{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.feat-icon svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat-text h3{font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:2px}
+.feat-text p{font-size:.8rem;color:var(--text2)}
+.feat-arrow{margin-left:auto;font-size:1.2rem;color:var(--accent);flex-shrink:0}
+
+/* CAT PILL NAV */
+.cat-pill-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.cpn-item{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:100px;border:1.5px solid var(--border);background:var(--surface);font-size:.8rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s}
+.cpn-item:hover{border-color:var(--border2);color:var(--text)}
+.cpn-item.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent)}
+.cpn-item svg{width:14px;height:14px;fill:none;stroke-width:2;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+/* WHY SECTION */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.why-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:18px;transition:transform .2s}
+.why-card:hover{transform:translateY(-2px)}
+.why-icon{width:38px;height:38px;border-radius:9px;background:var(--accent-light);display:grid;place-items:center;margin-bottom:10px}
+.why-icon svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why-card h3{font-size:.9rem;font-weight:700;margin-bottom:4px}
+.why-card p{font-size:.8rem;color:var(--text2);line-height:1.5}
+
+/* TOOL PAGE */
+.tool-page{max-width:900px;margin:0 auto;padding:0 20px 80px}
+.tool-header{padding:24px 0 18px}
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:.83rem;color:var(--text2);margin-bottom:16px;padding:5px 10px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);transition:all .15s;cursor:pointer}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.back-btn svg{width:14px;height:14px;stroke:currentColor;fill:none}
+.tool-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
+.tool-sub{color:var(--text2);font-size:.97rem;line-height:1.6;max-width:580px}
+.tool-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:18px}
+/* breadcrumb */
+.bc{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text3);margin-bottom:18px;flex-wrap:wrap}
+.bc a{color:var(--text3);cursor:pointer;transition:color .15s}.bc a:hover{color:var(--accent)}
+.bc-sep{color:var(--text4)}
+.bc span{color:var(--text2)}
+
+/* FORM */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:500;color:var(--text2);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r);font-size:.88rem;color:var(--text);outline:none;background:var(--bg);transition:all .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(91,63,232,.08)}
+.field textarea{min-height:130px;resize:vertical;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[data-dark] .field input,[data-dark] .field select,[data-dark] .field textarea{color-scheme:dark}
+
+/* DROPZONE */
+.dz{border:2px dashed var(--border);border-radius:var(--r-lg);padding:46px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg)}
+.dz:hover,.dz.over{border-color:var(--accent);background:var(--accent-light)}
+.dz-icon{width:48px;height:48px;stroke:var(--text3);margin:0 auto 12px;transition:transform .2s}
+.dz:hover .dz-icon,.dz.over .dz-icon{stroke:var(--accent);transform:translateY(-4px)}
+.dz strong{display:block;margin-bottom:4px;font-size:.95rem}
+.dz p{font-size:.82rem;color:var(--text2)}
+.dz-btn{margin-top:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--accent);color:white;border-radius:var(--r);font-size:.83rem;font-weight:500}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);font-size:.83rem;font-weight:500;transition:all .15s;cursor:pointer;white-space:nowrap}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none}
+.btn-primary{background:var(--accent);color:white;border:1.5px solid var(--accent)}
+.btn-primary:hover{background:#4a30d4;box-shadow:0 2px 8px rgba(91,63,232,.35)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-success{background:var(--green);color:white;border:1.5px solid var(--green)}
+.btn-success:hover{background:#156040}
+.btn-sm{padding:5px 12px;font-size:.78rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+
+/* RESULT */
+.res-label{font-size:.7rem;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.res-box{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:12px;font-size:.84rem;white-space:pre-wrap;word-break:break-word;min-height:72px;max-height:380px;overflow-y:auto;line-height:1.7}
+.res-box.mono{font-family:var(--mono);font-size:.8rem}
+
+/* CALC RESULT */
+.cr{background:var(--accent-light);border:1.5px solid var(--accent-mid);border-radius:var(--r-lg);padding:20px;text-align:center;margin-top:14px}
+.cr .val{font-family:var(--font);font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
+.cr .lbl{font-size:.83rem;color:var(--text2);margin-top:5px}
+
+/* TOGGLE BTNS */
+.tg-row{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.tg{padding:6px 14px;border-radius:100px;font-size:.8rem;font-weight:500;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s}
+.tg:hover{border-color:var(--border2);color:var(--text)}
+.tg.on{background:var(--accent);border-color:var(--accent);color:white}
+
+/* STATUS */
+.status{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:4px 12px;border-radius:100px;font-weight:500}
+.ok{background:var(--green-light);color:var(--green);border:1px solid #a3e6c3}
+.err{background:var(--rose-light);color:var(--rose);border:1px solid #f5b8c4}
+.info-s{background:var(--accent-light);color:var(--accent);border:1px solid var(--accent-mid)}
+[data-dark] .ok{background:#0a2e1e;color:#4ad890;border-color:#1a6b40}
+[data-dark] .err{background:#3a0d17;color:#f28fa6;border-color:#7a2038}
+
+/* IMG PREVIEW */
+.img-prev{max-width:100%;max-height:220px;border-radius:var(--r);border:1.5px solid var(--border);margin-top:12px;object-fit:contain}
+.prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.prev-col label{font-size:.7rem;color:var(--text3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;display:block}
+.sz-badge{display:inline-block;padding:2px 9px;border-radius:100px;font-size:.73rem;font-weight:500;background:var(--surface2);border:1px solid var(--border);color:var(--text2);margin-top:5px}
+
+/* SPINNER */
+.spin-wrap{display:none;text-align:center;padding:28px;color:var(--text3);font-size:.83rem;flex-direction:column;align-items:center;gap:10px}
+.spin-wrap.show{display:flex}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PROGRESS */
+.prog{height:4px;background:var(--border);border-radius:100px;overflow:hidden;margin-top:10px}
+.prog-bar{height:100%;background:var(--accent);border-radius:100px;transition:width .4s ease}
+
+/* FAQ */
+.faq{margin-top:32px}
+.faq h2{font-size:1.1rem;font-weight:700;margin-bottom:12px}
+.faq-item{border:1.5px solid var(--border);border-radius:var(--r-lg);margin-bottom:7px;overflow:hidden;transition:border-color .15s}
+.faq-item:hover{border-color:var(--border2)}
+.faq-q{padding:13px 15px;font-weight:500;font-size:.87rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none;transition:background .15s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q svg{width:15px;height:15px;stroke:var(--text3);transition:transform .22s;flex-shrink:0;fill:none}
+.faq-q.open{background:var(--surface2)}.faq-q.open svg{transform:rotate(180deg)}
+.faq-a{padding:0 15px;font-size:.85rem;color:var(--text2);max-height:0;overflow:hidden;transition:max-height .25s ease,padding .25s ease;line-height:1.6}
+.faq-a.open{max-height:260px;padding:0 15px 14px}
+
+/* RELATED */
+.related{margin-top:28px}
+.related h2{font-size:1rem;font-weight:700;margin-bottom:10px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+.rel-item{padding:9px 12px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px}
+.rel-item:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.rel-item svg{width:13px;height:13px;stroke:currentColor;fill:none;flex-shrink:0}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:var(--r-lg);font-size:.83rem;transform:translateY(80px);opacity:0;transition:all .25s;z-index:9999;pointer-events:none;display:flex;align-items:center;gap:7px;max-width:280px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast svg{width:15px;height:15px;stroke:currentColor;fill:none;flex-shrink:0}
+
+/* CAT PAGE */
+.cat-pg-header{padding:28px 20px 0;max-width:1200px;margin:0 auto}
+.cat-pg-top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.cat-pg-icon{width:52px;height:52px;border-radius:var(--r-lg);display:grid;place-items:center}
+.cat-pg-icon svg{width:26px;height:26px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cat-pg-title{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;letter-spacing:-.025em}
+.cat-pg-desc{color:var(--text2);font-size:.95rem;margin-bottom:24px}
+
+/* MOBILE */
+.hamburger{width:34px;height:34px;border-radius:var(--r);border:1.5px solid var(--border);background:var(--surface);color:var(--text2);display:none;place-items:center;cursor:pointer}
+.hamburger svg{width:17px;height:17px;stroke:currentColor;fill:none}
+.mob-menu{position:fixed;top:var(--nav);left:0;right:0;bottom:0;background:var(--surface);z-index:190;padding:20px;transform:translateX(-100%);transition:transform .24s;overflow-y:auto}
+.mob-menu.open{transform:translateX(0)}
+.mob-links{display:flex;flex-direction:column;gap:3px;margin-bottom:20px}
+.mob-link{padding:11px 14px;border-radius:var(--r-lg);font-size:.95rem;font-weight:500;color:var(--text2);transition:all .15s;display:block;cursor:pointer}
+.mob-link:hover{background:var(--accent-light);color:var(--accent)}
+.mob-search{margin-bottom:18px;position:relative}
+.mob-search input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--border);border-radius:var(--r-lg);background:var(--bg);font-size:.95rem;color:var(--text);outline:none}
+.mob-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text3);fill:none}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:var(--surface);padding:40px 20px 20px}
+.ft-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:36px;margin-bottom:36px}
+.ft-brand-desc{font-size:.82rem;color:var(--text2);margin-top:10px;line-height:1.6;max-width:240px}
+.ft-col h4{font-weight:700;font-size:.83rem;margin-bottom:10px}
+.ft-col a{display:block;font-size:.8rem;color:var(--text2);padding:3px 0;transition:color .15s;cursor:pointer}
+.ft-col a:hover{color:var(--accent)}
+.ft-bot{max-width:1200px;margin:0 auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-bot p{font-size:.76rem;color:var(--text3)}
+.ft-bot-links{display:flex;gap:18px}
+.ft-bot-links a{font-size:.76rem;color:var(--text3);cursor:pointer;transition:color .15s}
+.ft-bot-links a:hover{color:var(--accent)}
+
+@media(max-width:900px){.ft-inner{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:640px){
+  .nav-links,.nav-search{display:none}.hamburger{display:grid}
+  .row2{grid-template-columns:1fr}.prev-grid{grid-template-columns:1fr}
+  .hero{padding:36px 20px 28px}.tool-box{padding:18px}
+  .ft-inner{grid-template-columns:1fr}.cat-grid{grid-template-columns:1fr}
+  .stats-inner{gap:20px}.tool-page,.page{padding-left:16px;padding-right:16px}
+  .cr .val{font-size:1.9rem}
+}
+@media(max-width:480px){.tool-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:1.8rem}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Copied!</span>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob-menu" role="dialog">
+  <div class="mob-search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" placeholder="Search tools…" id="mob-si" autocomplete="off" oninput="doSearch(this.value,'mob-sr')" onkeydown="skn(event,'mob-sr')"/>
+    <div class="search-drop" id="mob-sr"></div>
+  </div>
+  <div class="mob-links">
+    <div class="mob-link" onclick="go('home');closeMob()">Home</div>
+    <div class="mob-link" onclick="go('cat','image');closeMob()">Image Tools</div>
+    <div class="mob-link" onclick="go('cat','text');closeMob()">Text Tools</div>
+    <div class="mob-link" onclick="go('cat','calculator');closeMob()">Calculators</div>
+    <div class="mob-link" onclick="go('cat','developer');closeMob()">Developer Tools</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="go('home')" style="cursor:pointer">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2L3 7v6c0 3.5 3 6 7 7 4-1 7-3.5 7-7V7L10 2z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5"/>
+          <path d="M7 10l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-name"><span class="logo-craft">Craft</span><span class="logo-ly">ly</span></div>
+    </div>
+    <div class="nav-search" role="search">
+      <svg class="nav-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" placeholder="Search 16 tools…" autocomplete="off" id="nav-si" oninput="doSearch(this.value,'nav-sr')" onkeydown="skn(event,'nav-sr')"/>
+      <div class="search-drop" id="nav-sr"></div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link" onclick="go('home')" id="nl-home">Home</div>
+      <div class="nav-link" onclick="go('cat','image')">Images</div>
+      <div class="nav-link" onclick="go('cat','text')">Text</div>
+      <div class="nav-link" onclick="go('cat','calculator')">Calculators</div>
+      <div class="nav-link" onclick="go('cat','developer')">Developer</div>
+    </div>
+    <div class="nav-end">
+      <button class="icon-btn" onclick="toggleDark()" id="dark-btn" title="Toggle dark mode">
+        <svg id="dark-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" onclick="toggleMob()"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <div class="logo" onclick="go('home')" style="cursor:pointer;font-size:1rem">
+        <div class="logo-mark" style="width:28px;height:28px">
+          <svg viewBox="0 0 20 20" style="width:15px;height:15px" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2L3 7v6c0 3.5 3 6 7 7 4-1 7-3.5 7-7V7L10 2z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5"/>
+            <path d="M7 10l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="logo-name"><span class="logo-craft">Craft</span><span class="logo-ly">ly</span></div>
+      </div>
+      <p class="ft-brand-desc">Fast, free, privacy-first tools for everyone. No login, no install — just results.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Image Tools</h4>
+      <a onclick="go('tool','image-compressor')">Image Compressor</a>
+      <a onclick="go('tool','png-to-jpg')">PNG to JPG</a>
+      <a onclick="go('tool','jpg-to-png')">JPG to PNG</a>
+      <a onclick="go('tool','image-resizer')">Image Resizer</a>
+    </div>
+    <div class="ft-col">
+      <h4>Text & Dev</h4>
+      <a onclick="go('tool','word-counter')">Word Counter</a>
+      <a onclick="go('tool','json-formatter')">JSON Formatter</a>
+      <a onclick="go('tool','base64')">Base64 Encoder</a>
+      <a onclick="go('tool','jwt-decoder')">JWT Decoder</a>
+    </div>
+    <div class="ft-col">
+      <h4>Company</h4>
+      <a onclick="go('page','about')">About Us</a>
+      <a onclick="go('page','contact')">Contact</a>
+      <a onclick="go('page','privacy')">Privacy Policy</a>
+      <a onclick="go('page','terms')">Terms of Use</a>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 Craftly. Free online tools — no account needed.</p>
+    <div class="ft-bot-links">
+      <a onclick="go('page','privacy')">Privacy</a>
+      <a onclick="go('page','terms')">Terms</a>
+      <a onclick="go('page','contact')">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const CATS=[
+  {id:'image',label:'Image Tools',cls:'c-img',desc:'Compress, convert and resize images in your browser.',
+   icon:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+   tools:['image-compressor','png-to-jpg','jpg-to-png','image-resizer']},
+  {id:'text',label:'Text Tools',cls:'c-txt',desc:'Word count, case conversion, sorting and deduplication.',
+   icon:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+   tools:['word-counter','case-converter','remove-duplicates','text-sorter']},
+  {id:'calculator',label:'Calculators',cls:'c-calc',desc:'Age, GST, BMI, percentage — instant breakdowns.',
+   icon:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/></svg>',
+   tools:['age-calculator','gst-calculator','percentage-calculator','bmi-calculator']},
+  {id:'developer',label:'Developer Tools',cls:'c-dev',desc:'JSON, Base64, JWT decoder, timestamps and more.',
+   icon:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+   tools:['json-formatter','base64','jwt-decoder','timestamp']},
+];
+const TOOLS=[
+  {id:'image-compressor',name:'Image Compressor',cat:'image',desc:'Reduce file size up to 80% in browser.',hot:true},
+  {id:'png-to-jpg',name:'PNG to JPG',cat:'image',desc:'Convert PNG to JPEG instantly, no upload.'},
+  {id:'jpg-to-png',name:'JPG to PNG',cat:'image',desc:'Convert JPEG to lossless PNG format.'},
+  {id:'image-resizer',name:'Image Resizer',cat:'image',desc:'Resize images to exact pixel dimensions.'},
+  {id:'word-counter',name:'Word Counter',cat:'text',desc:'Real-time word, character & reading time.',hot:true},
+  {id:'case-converter',name:'Case Converter',cat:'text',desc:'UPPER, lower, Title, camelCase & more.'},
+  {id:'remove-duplicates',name:'Remove Duplicates',cat:'text',desc:'Clean duplicate lines from any list.'},
+  {id:'text-sorter',name:'Text Sorter',cat:'text',desc:'Sort lines alphabetically or by length.'},
+  {id:'age-calculator',name:'Age Calculator',cat:'calculator',desc:'Exact age in years, months and days.'},
+  {id:'gst-calculator',name:'GST Calculator',cat:'calculator',desc:'Add/remove GST at Indian slab rates.',hot:true},
+  {id:'percentage-calculator',name:'Percentage Calc',cat:'calculator',desc:'Percentages, changes, proportions.'},
+  {id:'bmi-calculator',name:'BMI Calculator',cat:'calculator',desc:'Body Mass Index in metric or imperial.'},
+  {id:'json-formatter',name:'JSON Formatter',cat:'developer',desc:'Format, minify and validate JSON.',hot:true},
+  {id:'base64',name:'Base64 Encoder',cat:'developer',desc:'Encode text to Base64 or decode it.'},
+  {id:'jwt-decoder',name:'JWT Decoder',cat:'developer',desc:'Decode JWT header, payload & expiry.'},
+  {id:'timestamp',name:'Timestamp Converter',cat:'developer',desc:'Unix timestamps ↔ human dates.'},
+];
+const POPULAR=['image-compressor','gst-calculator','json-formatter','word-counter','jwt-decoder','base64'];
+const CAT_COLORS={
+  image:{bg:'var(--accent-light)',stroke:'var(--accent)',iconBg:'var(--accent-light)'},
+  text:{bg:'var(--amber-light)',stroke:'var(--amber)',iconBg:'var(--amber-light)'},
+  calculator:{bg:'var(--green-light)',stroke:'var(--green)',iconBg:'var(--green-light)'},
+  developer:{bg:'var(--rose-light)',stroke:'var(--rose)',iconBg:'var(--rose-light)'},
+};
+const ICONS={
+  'image-compressor':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  'png-to-jpg':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+  'jpg-to-png':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+  'image-resizer':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+  'word-counter':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+  'case-converter':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+  'remove-duplicates':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>',
+  'text-sorter':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="15" y2="12"/><line x1="8" y1="18" x2="11" y2="18"/><polyline points="20 15 17 18 20 21"/></svg>',
+  'age-calculator':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  'gst-calculator':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  'percentage-calculator':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="15" r="2.5"/><path d="M2 20L22 4"/></svg>',
+  'bmi-calculator':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  'json-formatter':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  'base64':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  'jwt-decoder':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+  'timestamp':'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+};
+
+let view='home', tool=null, cat=null;
+let dark=localStorage.getItem('cly-dark')==='1';
+let recent=JSON.parse(localStorage.getItem('cly-recent')||'[]');
+let mobOpen=false, sfocus=-1;
+
+function applyDark(){
+  document.documentElement.toggleAttribute('data-dark',dark);
+  const ic=document.getElementById('dark-icon');
+  if(ic)ic.innerHTML=dark
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+function toggleDark(){dark=!dark;localStorage.setItem('cly-dark',dark?'1':'0');applyDark()}
+applyDark();
+
+function go(v,p){
+  view=v;
+  if(v==='tool'){tool=p;cat=null;addRecent(p)}
+  else if(v==='cat'){cat=p;tool=null}
+  else{tool=null;cat=null}
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeAll();
+}
+function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,6);localStorage.setItem('cly-recent',JSON.stringify(recent))}
+function clearRecent(){recent=[];localStorage.removeItem('cly-recent');render()}
+
+function toggleMob(){mobOpen=!mobOpen;document.getElementById('mob-menu').classList.toggle('open',mobOpen)}
+function closeMob(){mobOpen=false;document.getElementById('mob-menu').classList.remove('open')}
+
+function doSearch(q,dropId){
+  const drop=document.getElementById(dropId);
+  if(!q.trim()){drop.classList.remove('open');return}
+  const res=TOOLS.filter(t=>t.name.toLowerCase().includes(q.toLowerCase())||t.desc.toLowerCase().includes(q.toLowerCase())).slice(0,7);
+  if(!res.length){drop.innerHTML=`<div class="sd-empty">No tools found for "${q}"</div>`;drop.classList.add('open');return}
+  drop.innerHTML=res.map(t=>{
+    const c=CATS.find(c=>c.id===t.cat);
+    const col=CAT_COLORS[t.cat];
+    return `<div class="sd-item" tabindex="0" onclick="go('tool','${t.id}')">
+      <div class="sd-icon" style="background:${col.iconBg};stroke:${col.stroke}">${ICONS[t.id]||''}</div>
+      <span class="sd-name">${t.name}</span>
+      <span class="sd-cat">${c?c.label:''}</span>
+    </div>`;
+  }).join('');
+  drop.classList.add('open');sfocus=-1;
+}
+function closeAll(){['nav-sr','mob-sr','hero-sr'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('open')});const ni=document.getElementById('nav-si');if(ni)ni.value=''}
+function skn(e,id){
+  const drop=document.getElementById(id);
+  const items=[...drop.querySelectorAll('.sd-item')];
+  if(e.key==='Escape'){drop.classList.remove('open');sfocus=-1;return}
+  if(e.key==='ArrowDown'){e.preventDefault();sfocus=Math.min(sfocus+1,items.length-1);items[sfocus]&&items[sfocus].focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();sfocus=Math.max(sfocus-1,-1);if(sfocus<0)e.target.focus();else items[sfocus]&&items[sfocus].focus()}
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav-search')&&!e.target.closest('.hero-search'))closeAll();
+  if(mobOpen&&!e.target.closest('#mob-menu')&&!e.target.closest('.hamburger'))closeMob();
+});
+
+function fmt(b){if(b<1024)return b+'B';if(b<1048576)return (b/1024).toFixed(1)+'KB';return (b/1048576).toFixed(2)+'MB'}
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800)}
+function copy(text){if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard!'))}else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('Copied!')}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function tcHTML(t){
+  const col=CAT_COLORS[t.cat]||CAT_COLORS.image;
+  const badge=t.hot?'<span class="tc-badge hot">Hot</span>':t.isNew?'<span class="tc-badge new">New</span>':'';
+  return `<article class="tc" onclick="go('tool','${t.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go('tool','${t.id}')" aria-label="${t.name}">
+    <div class="tc-icon" style="background:${col.iconBg};stroke:${col.stroke}">${ICONS[t.id]||''}</div>
+    <div class="tc-body"><h3>${t.name}</h3><p>${t.desc}</p></div>${badge}
+  </article>`;
+}
+
+function catCardHTML(c){
+  const ts=c.tools.map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
+  return `<article class="cat-card ${c.cls}" onclick="go('cat','${c.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go('cat','${c.id}')">
+    <div class="cat-icon-wrap">${c.icon}</div>
+    <div class="cat-count">${ts.length} tools</div>
+    <h2>${c.label}</h2>
+    <p>${c.desc}</p>
+    <div class="cat-pills">${ts.map(t=>`<span class="cat-pill">${t.name}</span>`).join('')}</div>
+  </article>`;
+}
+
+function bcHTML(parts){
+  return `<nav class="bc" aria-label="Breadcrumb">${parts.map((p,i)=>`
+    ${i>0?'<span class="bc-sep">›</span>':''}
+    ${p.href?`<a onclick="${p.action}">${p.label}</a>`:`<span>${p.label}</span>`}
+  `).join('')}</nav>`;
+}
+
+function faqHTML(faqs){
+  return `<section class="faq"><h2>Frequently Asked Questions</h2>
+    ${faqs.map(f=>`<div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter')toggleFAQ(this)">
+        <span>${f.q}</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('')}
+  </section>`;
+}
+function toggleFAQ(el){const o=el.classList.contains('open');document.querySelectorAll('.faq-q.open').forEach(q=>{q.classList.remove('open');q.nextElementSibling.classList.remove('open')});if(!o){el.classList.add('open');el.nextElementSibling.classList.add('open')}}
+
+function relHTML(t){
+  const rel=TOOLS.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,4);
+  if(!rel.length)return '';
+  return `<aside class="related"><h2>Related tools</h2><div class="rel-grid">${rel.map(x=>`
+    <div class="rel-item" onclick="go('tool','${x.id}')" role="button" tabindex="0">${ICONS[x.id]||''}${x.name}</div>`).join('')}</div></aside>`;
+}
+
+function dockHTML(){
+  if(!recent.length)return '';
+  const items=recent.map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
+  return `<div class="dock">
+    <span class="dock-label">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Recently used
+    </span>
+    <div class="dock-items">${items.map(t=>`
+      <div class="dock-item" onclick="go('tool','${t.id}')">${ICONS[t.id]||''}<span>${t.name}</span></div>`).join('')}
+    </div>
+    <span class="dock-clear" onclick="clearRecent()" title="Clear history">Clear</span>
+  </div>`;
+}
+
+function catPillNavHTML(activeCat){
+  return `<div class="cat-pill-nav">
+    ${CATS.map(c=>`<div class="cpn-item${activeCat===c.id?' active':''}" onclick="filterByCat('${c.id}')">
+      ${c.icon}<span>${c.label}</span>
+    </div>`).join('')}
+    <div class="cpn-item${!activeCat?' active':''}" onclick="filterByCat(null)">All tools</div>
+  </div>`;
+}
+
+let filterCat=null;
+function filterByCat(catId){
+  filterCat=catId;
+  // Update pill nav active state
+  document.querySelectorAll('.cpn-item').forEach(el=>{
+    const match=el.textContent.trim()==='All tools'?!catId:CATS.find(c=>c.id===catId&&c.label===el.querySelector('span')?.textContent);
+    el.classList.toggle('active',!!match||(el.textContent.trim()==='All tools'&&!catId));
+  });
+  // Re-render tool grid only
+  const tg=document.getElementById('all-tools-grid');
+  if(tg){
+    const ts=catId?TOOLS.filter(t=>t.cat===catId):TOOLS;
+    tg.innerHTML=ts.map(t=>tcHTML(t)).join('');
+  }
+}
+
+/* ─── PAGES ─── */
+function renderHome(){
+  const pop=POPULAR.map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
+  return `
+    <section>
+      <div class="hero">
+        <div class="hero-chip">⚡ Fast · Free · No Login</div>
+        <h1>Free Tools for<br><span>Images, Text, Code & More</span></h1>
+        <p class="hero-sub">All tools run in your browser. Nothing uploaded. No account needed.</p>
+        <div class="hero-search" role="search">
+          <svg class="hero-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" placeholder="Try "compress image", "GST calculator"…" autocomplete="off" id="hero-si" oninput="doSearch(this.value,'hero-sr')" onkeydown="skn(event,'hero-sr')"/>
+          <div class="search-drop" id="hero-sr"></div>
+        </div>
+        <div class="hero-pills">
+          <span class="hero-pill"><span class="hero-pill-dot" style="background:var(--accent)"></span>No Login</span>
+          <span class="hero-pill"><span class="hero-pill-dot" style="background:var(--green)"></span>100% Free</span>
+          <span class="hero-pill"><span class="hero-pill-dot" style="background:var(--amber)"></span>Mobile Friendly</span>
+          <span class="hero-pill"><span class="hero-pill-dot" style="background:var(--rose)"></span>Privacy First</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stats-inner">
+        <div class="stat"><div class="stat-n">16+</div><div class="stat-l">Free Tools</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Categories</div></div>
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">In-Browser</div></div>
+        <div class="stat"><div class="stat-n">0</div><div class="stat-l">Accounts Needed</div></div>
+      </div>
+    </div>
+
+    <div class="page" style="padding-top:28px">
+      ${dockHTML()}
+
+      <section class="sec">
+        <div class="sec-header"><h2 class="sec-title">🔥 Most Used</h2></div>
+        <div class="pop-row">${pop.map(t=>tcHTML(t)).join('')}</div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-header"><h2 class="sec-title">Browse Categories</h2></div>
+        <div class="cat-grid">${CATS.map(c=>catCardHTML(c)).join('')}</div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-header"><h2 class="sec-title">All 16 Tools</h2></div>
+        ${catPillNavHTML(null)}
+        <div class="tool-grid" id="all-tools-grid">${TOOLS.map(t=>tcHTML(t)).join('')}</div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title" style="margin-bottom:16px">Why Craftly?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>Lightning Fast</h3><p>All processing in your browser. No server round-trips, instant results.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon" style="background:var(--green-light)"><svg viewBox="0 0 24 24" style="stroke:var(--green)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>100% Private</h3><p>Your files never leave your device. Zero uploads, zero storage risk.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon" style="background:var(--amber-light)"><svg viewBox="0 0 24 24" style="stroke:var(--amber)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <h3>Works Everywhere</h3><p>Mobile-optimized, touch-friendly UI with large tap targets.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon" style="background:var(--rose-light)"><svg viewBox="0 0 24 24" style="stroke:var(--rose)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <h3>No Account</h3><p>Open a tool and use it immediately. Zero sign-up friction.</p>
+          </div>
+        </div>
+      </section>
+    </div>`;
+}
+
+function renderCat(catId){
+  const c=CATS.find(x=>x.id===catId);if(!c)return renderHome();
+  const ts=c.tools.map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
+  const col=CAT_COLORS[catId];
+  return `
+    <div class="cat-pg-header">
+      ${bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:c.label}])}
+      <div class="cat-pg-top">
+        <div class="cat-pg-icon ${c.cls}" style="background:${col.iconBg};stroke:${col.stroke}">${c.icon}</div>
+        <h1 class="cat-pg-title">${c.label}</h1>
+      </div>
+      <p class="cat-pg-desc">${c.desc}</p>
+    </div>
+    <div class="page" style="padding-top:8px">
+      <div class="tool-grid">${ts.map(t=>tcHTML(t)).join('')}</div>
+      <div class="sec" style="margin-top:40px">
+        <h2 class="sec-title" style="margin-bottom:14px">Other Categories</h2>
+        <div class="cat-grid">${CATS.filter(x=>x.id!==catId).map(catCardHTML).join('')}</div>
+      </div>
+    </div>`;
+}
+
+function renderStatic(id){
+  const pages={
+    about:`<div class="tool-page"><div class="tool-header">
+      ${bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:'About'}])}
+      <h1 class="tool-title">About Craftly</h1></div>
+      <div class="tool-box"><p style="color:var(--text2);line-height:1.8;margin-bottom:12px">Craftly is a collection of fast, free, privacy-first browser tools built for everyday use. All tools run entirely in your browser — your data never leaves your device.</p></div></div>`,
+    privacy:`<div class="tool-page"><div class="tool-header">
+      ${bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:'Privacy Policy'}])}
+      <h1 class="tool-title">Privacy Policy</h1></div>
+      <div class="tool-box"><p style="color:var(--text2);line-height:1.8;margin-bottom:12px"><strong>Data Collection:</strong> Craftly does not collect, store, or transmit any personal data or files.</p>
+      <p style="color:var(--text2);line-height:1.8"><strong>Cookies:</strong> Only essential cookies for dark mode preference. No tracking cookies.</p></div></div>`,
+    terms:`<div class="tool-page"><div class="tool-header">
+      ${bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:'Terms of Use'}])}
+      <h1 class="tool-title">Terms of Use</h1></div>
+      <div class="tool-box"><p style="color:var(--text2);line-height:1.8">All tools are provided "as is." By using Craftly, you agree to use tools for lawful purposes only. Always keep backups of important files.</p></div></div>`,
+    contact:`<div class="tool-page"><div class="tool-header">
+      ${bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:'Contact'}])}
+      <h1 class="tool-title">Contact Us</h1></div>
+      <div class="tool-box">
+      <div class="field"><label>Your Name</label><input type="text" id="cn" placeholder="Your name"/></div>
+      <div class="field"><label>Email</label><input type="email" id="ce" placeholder="you@example.com"/></div>
+      <div class="field"><label>Message</label><textarea id="cm" placeholder="Your message…"></textarea></div>
+      <button class="btn btn-primary" onclick="toast('Message sent! We\'ll respond within 48h.')">Send Message</button>
+      </div></div>`,
+  };
+  return pages[id]||renderHome();
+}
+
+/* ─── TOOL PAGES ─── */
+function renderTool(toolId){
+  const t=TOOLS.find(x=>x.id===toolId);if(!t)return renderHome();
+  const c=CATS.find(x=>x.id===t.cat);
+  const bc=bcHTML([{label:'Home',href:'#',action:"go('home')"},{label:c?c.label:'',href:'#',action:`go('cat','${t.cat}')`},{label:t.name}]);
+  const back=`<button class="back-btn" onclick="go('cat','${t.cat}')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to ${c?c.label:'Tools'}</button>`;
+  const rel=relHTML(t);
+
+  const bodies={
+    'image-compressor':()=>`
+      <div class="tool-box">
+        <div class="dz" id="cmp-dz" onclick="document.getElementById('cmp-in').click()" ondragover="dzO(event,this)" ondragleave="dzL(this)" ondrop="dzD(event,'cmp')">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Drop image here or click to upload</strong><p>JPEG, PNG, WebP, GIF supported</p>
+          <span class="dz-btn">Choose Image</span>
+          <input type="file" id="cmp-in" accept="image/*" style="display:none" onchange="hCompress(this.files[0])"/>
+        </div>
+        <div id="cmp-res" style="display:none;margin-top:18px">
+          <div class="field"><label>Quality: <strong id="q-lbl">75%</strong></label>
+            <input type="range" id="q-sl" min="10" max="100" value="75" style="width:100%;accent-color:var(--accent)" oninput="document.getElementById('q-lbl').textContent=this.value+'%';clearTimeout(window._qt);window._qt=setTimeout(recompress,300)"/>
+          </div>
+          <div class="prev-grid">
+            <div class="prev-col"><label>Original</label><img id="op" class="img-prev" alt="Original"/><span class="sz-badge" id="os"></span></div>
+            <div class="prev-col"><label>Compressed</label><img id="cp" class="img-prev" alt="Compressed"/><span class="sz-badge" id="cs"></span></div>
+          </div>
+          <div class="prog"><div class="prog-bar" id="pb" style="width:0%"></div></div>
+          <div class="btn-row">
+            <button id="cdl" class="btn btn-success">Download Compressed</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetCmp()">New Image</button>
+          </div>
+          <p id="sav" style="font-size:.8rem;color:var(--green);margin-top:7px;font-weight:500"></p>
+        </div>
+      </div>
+      ${faqHTML([{q:'Does my image get uploaded?',a:'Never. Compression uses the HTML5 Canvas API entirely in your browser.'},{q:'What formats are supported?',a:'JPEG, PNG, WebP and GIF. Output is JPEG for maximum compression.'},{q:'How much can it reduce file size?',a:'Typically 40–80% at 75% quality. Depends on image content and original format.'}])}${rel}`,
+
+    'png-to-jpg':()=>`
+      <div class="tool-box">
+        <div class="dz" onclick="document.getElementById('p2j-in').click()" ondragover="dzO(event,this)" ondragleave="dzL(this)" ondrop="dzD(event,'p2j')">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Drop PNG file here</strong><p>PNG images only</p><span class="dz-btn">Choose PNG</span>
+          <input type="file" id="p2j-in" accept="image/png" style="display:none" onchange="cvtImg(this.files[0],'jpg','p2j-out','p2j-dl')"/>
+        </div>
+        <div id="p2j-out" style="display:none;margin-top:14px">
+          <div class="spin-wrap" id="p2j-sp"><div class="spinner"></div>Converting…</div>
+          <img id="p2j-pv" class="img-prev" alt="JPG preview"/>
+          <div class="btn-row"><button id="p2j-dl" class="btn btn-success">Download JPG</button><button class="btn btn-secondary btn-sm" onclick="document.getElementById('p2j-out').style.display='none'">New File</button></div>
+        </div>
+      </div>
+      ${faqHTML([{q:'What about PNG transparency?',a:'Transparent areas become white. Keep PNG if you need transparency.'},{q:'Is there quality loss?',a:'Minimal. Uses 90% JPEG quality.'}])}${rel}`,
+
+    'jpg-to-png':()=>`
+      <div class="tool-box">
+        <div class="dz" onclick="document.getElementById('j2p-in').click()" ondragover="dzO(event,this)" ondragleave="dzL(this)" ondrop="dzD(event,'j2p')">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Drop JPG file here</strong><p>JPEG/JPG images only</p><span class="dz-btn">Choose JPG</span>
+          <input type="file" id="j2p-in" accept="image/jpeg,image/jpg" style="display:none" onchange="cvtImg(this.files[0],'png','j2p-out','j2p-dl')"/>
+        </div>
+        <div id="j2p-out" style="display:none;margin-top:14px">
+          <div class="spin-wrap" id="j2p-sp"><div class="spinner"></div>Converting…</div>
+          <img id="j2p-pv" class="img-prev" alt="PNG preview"/>
+          <div class="btn-row"><button id="j2p-dl" class="btn btn-success">Download PNG</button><button class="btn btn-secondary btn-sm" onclick="document.getElementById('j2p-out').style.display='none'">New File</button></div>
+        </div>
+      </div>
+      ${faqHTML([{q:'Why convert JPG to PNG?',a:'PNG is lossless and supports transparency, useful for logos, icons, and screenshots.'},{q:'Will the PNG be larger?',a:'Yes, usually 20–50% larger. PNG is lossless by design.'}])}${rel}`,
+
+    'image-resizer':()=>`
+      <div class="tool-box">
+        <div class="dz" onclick="document.getElementById('rs-in').click()" ondragover="dzO(event,this)" ondragleave="dzL(this)" ondrop="dzD(event,'resize')">
+          <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Drop image here</strong><p>JPEG, PNG, WebP</p><span class="dz-btn">Choose Image</span>
+          <input type="file" id="rs-in" accept="image/*" style="display:none" onchange="ldResizer(this.files[0])"/>
+        </div>
+        <div id="rs-ctrl" style="display:none;margin-top:18px">
+          <div class="row2">
+            <div class="field"><label>Width (px)</label><input type="number" id="rw" min="1" oninput="syncAR('w')"/></div>
+            <div class="field"><label>Height (px)</label><input type="number" id="rh" min="1" oninput="syncAR('h')"/></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:.85rem;color:var(--text2);margin-bottom:14px">
+            <input type="checkbox" id="ar" checked style="width:auto;accent-color:var(--accent)"/>Lock aspect ratio
+          </label>
+          <img id="rs-pv" class="img-prev" style="max-height:150px" alt="Preview"/>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="doResize()">Resize Image</button>
+            <button id="rs-dl" class="btn btn-success" style="display:none">Download</button>
+          </div>
+        </div>
+      </div>
+      ${faqHTML([{q:'Does aspect ratio lock prevent stretching?',a:'Yes. Changing one dimension automatically updates the other.'},{q:'What is the output format?',a:'JPEG at 92% quality. Rename with .png if needed.'}])}${rel}`,
+
+    'word-counter':()=>`
+      <div class="tool-box">
+        <div class="field"><label>Paste or type your text</label><textarea id="wc-in" placeholder="Start typing here…" oninput="wCount()" style="min-height:170px"></textarea></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:4px">
+          <div class="cr" style="padding:12px"><div class="val" id="wc-w" style="font-size:1.7rem">0</div><div class="lbl">Words</div></div>
+          <div class="cr" style="padding:12px;background:var(--green-light);border-color:#a3e6c3"><div class="val" id="wc-c" style="font-size:1.7rem;color:var(--green)">0</div><div class="lbl">Chars</div></div>
+          <div class="cr" style="padding:12px;background:var(--amber-light);border-color:#fcd98a"><div class="val" id="wc-s" style="font-size:1.7rem;color:var(--amber)">0</div><div class="lbl">Sentences</div></div>
+          <div class="cr" style="padding:12px;background:var(--rose-light);border-color:#f5b8c4"><div class="val" id="wc-r" style="font-size:1.3rem;color:var(--rose)">0 min</div><div class="lbl">Read Time</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('wc-in').value)">Copy Text</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('wc-in').value='';wCount()">Clear</button>
+        </div>
+      </div>
+      ${faqHTML([{q:'How is reading time calculated?',a:'Based on 200 words per minute average.'},{q:'Is there a character limit?',a:'No limit. Runs entirely in your browser.'}])}${rel}`,
+
+    'case-converter':()=>`
+      <div class="tool-box">
+        <div class="field"><label>Your Text</label><textarea id="cc-in" placeholder="Type or paste text here…" oninput="autoCC()" style="min-height:110px"></textarea></div>
+        <div class="tg-row" id="cc-tgs">
+          <button class="tg on" data-m="upper" onclick="setCC('upper',this)">UPPERCASE</button>
+          <button class="tg" data-m="lower" onclick="setCC('lower',this)">lowercase</button>
+          <button class="tg" data-m="title" onclick="setCC('title',this)">Title Case</button>
+          <button class="tg" data-m="sentence" onclick="setCC('sentence',this)">Sentence case</button>
+          <button class="tg" data-m="camel" onclick="setCC('camel',this)">camelCase</button>
+          <button class="tg" data-m="snake" onclick="setCC('snake',this)">snake_case</button>
+        </div>
+        <div class="res-label">Output</div>
+        <div class="res-box" id="cc-out">Output appears here…</div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="copy(document.getElementById('cc-out').textContent)">Copy Output</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('cc-in').value='';document.getElementById('cc-out').textContent='Output appears here…'">Clear</button>
+        </div>
+      </div>
+      ${faqHTML([{q:'What is camelCase?',a:'Words joined without spaces, each word after the first capitalised. Used in programming.'},{q:'What is snake_case?',a:'Words joined with underscores, all lowercase. Common in Python.'}])}${rel}`,
+
+    'remove-duplicates':()=>`
+      <div class="tool-box">
+        <div class="row2">
+          <div class="field"><label>Input (one item per line)</label><textarea id="rd-in" placeholder="apple\nbanana\napple\ncherry" style="min-height:190px"></textarea></div>
+          <div><div class="res-label">Output</div><div class="res-box" id="rd-out" style="min-height:190px">Paste text on the left…</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin:10px 0;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--text2);cursor:pointer"><input type="checkbox" id="rd-ci" style="width:auto;accent-color:var(--accent)"/>Case-insensitive</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--text2);cursor:pointer"><input type="checkbox" id="rd-tr" checked style="width:auto;accent-color:var(--accent)"/>Trim whitespace</label>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="rmDupe()">Remove Duplicates</button>
+          <button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('rd-out').textContent)">Copy</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('rd-in').value='';document.getElementById('rd-out').textContent='Paste text on the left…';document.getElementById('rd-stat').textContent=''">Clear</button>
+        </div>
+        <p id="rd-stat" style="font-size:.8rem;color:var(--green);margin-top:7px;font-weight:500"></p>
+      </div>
+      ${faqHTML([{q:'Does it keep order?',a:'Yes. First occurrence kept, later duplicates removed.'},{q:'What does case-insensitive do?',a:'"Apple" and "apple" treated as the same. Off by default.'}])}${rel}`,
+
+    'text-sorter':()=>`
+      <div class="tool-box">
+        <div class="row2">
+          <div class="field"><label>Input</label><textarea id="ts-in" placeholder="banana\napple\ncherry" style="min-height:190px"></textarea></div>
+          <div><div class="res-label">Sorted Output</div><div class="res-box" id="ts-out" style="min-height:190px">Paste text on the left…</div></div>
+        </div>
+        <div class="tg-row" style="margin-top:10px">
+          <button class="tg on" data-s="alpha" onclick="setSM('alpha',this)">A→Z</button>
+          <button class="tg" data-s="alpha-r" onclick="setSM('alpha-r',this)">Z→A</button>
+          <button class="tg" data-s="num" onclick="setSM('num',this)">Numeric ↑</button>
+          <button class="tg" data-s="num-r" onclick="setSM('num-r',this)">Numeric ↓</button>
+          <button class="tg" data-s="len" onclick="setSM('len',this)">By Length</button>
+          <button class="tg" data-s="shuf" onclick="setSM('shuf',this)">Shuffle</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="doSort()">Sort Now</button>
+          <button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('ts-out').textContent)">Copy</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('ts-in').value='';document.getElementById('ts-out').textContent='Paste text on the left…'">Clear</button>
+        </div>
+      </div>
+      ${faqHTML([{q:'Does numeric sort work correctly?',a:'Yes. 10 sorts after 9, not between 1 and 2.'}])}${rel}`,
+
+    'age-calculator':()=>`
+      <div class="tool-box">
+        <div class="row2">
+          <div class="field"><label>Date of Birth</label><input type="date" id="ag-dob" max="${new Date().toISOString().split('T')[0]}"/></div>
+          <div class="field"><label>As of Date</label><input type="date" id="ag-ref" value="${new Date().toISOString().split('T')[0]}"/></div>
+        </div>
+        <button class="btn btn-primary" onclick="calcAge()">Calculate Age</button>
+        <div id="ag-res" style="display:none;margin-top:18px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">
+            <div class="cr" style="padding:14px"><div class="val" id="ag-y">0</div><div class="lbl">Years</div></div>
+            <div class="cr" style="padding:14px;background:var(--green-light);border-color:#a3e6c3"><div class="val" id="ag-m" style="color:var(--green)">0</div><div class="lbl">Months</div></div>
+            <div class="cr" style="padding:14px;background:var(--amber-light);border-color:#fcd98a"><div class="val" id="ag-d" style="color:var(--amber)">0</div><div class="lbl">Days</div></div>
+            <div class="cr" style="padding:14px;background:var(--rose-light);border-color:#f5b8c4"><div class="val" id="ag-h" style="font-size:1.5rem;color:var(--rose)">0</div><div class="lbl">Hours</div></div>
+          </div>
+          <p id="ag-sum" style="margin-top:12px;font-size:.87rem;color:var(--text2)"></p>
+        </div>
+      </div>
+      ${faqHTML([{q:'How accurate is it?',a:'Exact calendar calculation accounting for leap years and varying month lengths.'},{q:'Can I use a future date?',a:'Yes. Change the "As of Date" field to any future date.'}])}${rel}`,
+
+    'gst-calculator':()=>`
+      <div class="tool-box">
+        <div class="tg-row" id="gst-m">
+          <button class="tg on" onclick="setGM('add',this)">Add GST (Exclusive)</button>
+          <button class="tg" onclick="setGM('remove',this)">Remove GST (Inclusive)</button>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Amount (₹)</label><input type="number" id="gst-a" placeholder="1000" min="0" oninput="calcGST()"/></div>
+          <div class="field"><label>GST Rate</label>
+            <select id="gst-r" onchange="toggleCG();calcGST()">
+              <option value="5">5% — Essential goods</option>
+              <option value="12">12% — Standard goods</option>
+              <option value="18" selected>18% — Standard services</option>
+              <option value="28">28% — Luxury goods</option>
+              <option value="custom">Custom %</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="gst-cr" style="display:none"><label>Custom Rate (%)</label><input type="number" id="gst-c" min="0" max="100" placeholder="e.g. 9" oninput="calcGST()"/></div>
+        <div id="gst-res" style="display:none;margin-top:6px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div class="cr" style="padding:14px"><div class="val" id="gst-ba" style="font-size:1.4rem">₹0</div><div class="lbl">Base Amount</div></div>
+            <div class="cr" style="padding:14px;background:var(--amber-light);border-color:#fcd98a"><div class="val" id="gst-ta" style="font-size:1.4rem;color:var(--amber)">₹0</div><div class="lbl">GST Amount</div></div>
+            <div class="cr" style="padding:14px;background:var(--green-light);border-color:#a3e6c3"><div class="val" id="gst-tot" style="font-size:1.4rem;color:var(--green)">₹0</div><div class="lbl">Total</div></div>
+          </div>
+          <p id="gst-bd" style="text-align:center;font-size:.8rem;color:var(--text2);margin-top:8px"></p>
+        </div>
+      </div>
+      ${faqHTML([{q:'What are the GST slabs in India?',a:'5% (essential), 12% (standard goods), 18% (most services), 28% (luxury).'},{q:'Exclusive vs Inclusive GST?',a:'Exclusive: GST added on top. Inclusive: price already contains GST.'},{q:'How is CGST/SGST split?',a:'For intrastate: 18% GST = 9% CGST + 9% SGST.'}])}${rel}`,
+
+    'percentage-calculator':()=>`
+      <div class="tool-box">
+        <div class="tg-row">
+          <button class="tg on" onclick="setPM('basic',this)">X% of Y</button>
+          <button class="tg" onclick="setPM('what',this)">X is what % of Y</button>
+          <button class="tg" onclick="setPM('change',this)">% Change</button>
+        </div>
+        <div id="pm-basic">
+          <div class="row2"><div class="field"><label>Percentage (%)</label><input type="number" id="pp" placeholder="25" oninput="calcP()"/></div><div class="field"><label>Value</label><input type="number" id="pv" placeholder="200" oninput="calcP()"/></div></div>
+        </div>
+        <div id="pm-what" style="display:none">
+          <div class="row2"><div class="field"><label>X (value)</label><input type="number" id="px" placeholder="50" oninput="calcPW()"/></div><div class="field"><label>Y (total)</label><input type="number" id="py" placeholder="200" oninput="calcPW()"/></div></div>
+        </div>
+        <div id="pm-change" style="display:none">
+          <div class="row2"><div class="field"><label>From</label><input type="number" id="pf" placeholder="100" oninput="calcPC()"/></div><div class="field"><label>To</label><input type="number" id="pt" placeholder="125" oninput="calcPC()"/></div></div>
+        </div>
+        <div id="pm-res" style="display:none"><div class="cr"><div class="val" id="pa">0</div><div class="lbl" id="pl"></div></div></div>
+      </div>
+      ${faqHTML([{q:'What is a percentage?',a:'A fraction expressed as parts per 100. 25% means 25 out of 100.'},{q:'How do I find percentage change?',a:'Use the % Change tab: enter from and to values.'}])}${rel}`,
+
+    'bmi-calculator':()=>`
+      <div class="tool-box">
+        <div class="tg-row" id="bmi-u">
+          <button class="tg on" onclick="setBU('metric',this)">Metric (kg, cm)</button>
+          <button class="tg" onclick="setBU('imperial',this)">Imperial (lb, in)</button>
+        </div>
+        <div id="bm-m"><div class="row2"><div class="field"><label>Weight (kg)</label><input type="number" id="bkg" placeholder="70" min="1" oninput="calcBMI()"/></div><div class="field"><label>Height (cm)</label><input type="number" id="bcm" placeholder="175" min="1" oninput="calcBMI()"/></div></div></div>
+        <div id="bm-i" style="display:none"><div class="row2"><div class="field"><label>Weight (lbs)</label><input type="number" id="blb" placeholder="154" min="1" oninput="calcBMI()"/></div><div class="field"><label>Height (in)</label><input type="number" id="bin" placeholder="69" min="1" oninput="calcBMI()"/></div></div></div>
+        <div id="bmi-res" style="display:none">
+          <div class="cr"><div class="val" id="bv">0</div><div class="lbl" id="bc-lbl"></div></div>
+          <div style="margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.75rem">
+            <div style="padding:7px;border-radius:8px;background:var(--accent-light);color:var(--accent)"><strong>Underweight</strong><br/>&lt;18.5</div>
+            <div style="padding:7px;border-radius:8px;background:var(--green-light);color:var(--green)"><strong>Normal</strong><br/>18.5–24.9</div>
+            <div style="padding:7px;border-radius:8px;background:var(--amber-light);color:var(--amber)"><strong>Overweight</strong><br/>25–29.9</div>
+            <div style="padding:7px;border-radius:8px;background:var(--rose-light);color:var(--rose)"><strong>Obese</strong><br/>≥30</div>
+          </div>
+        </div>
+      </div>
+      ${faqHTML([{q:'Is BMI accurate?',a:'Useful screening tool but does not account for muscle mass or fat distribution. Consult a doctor.'},{q:'What is healthy BMI?',a:'WHO considers 18.5–24.9 as the normal range for adults.'}])}${rel}`,
+
+    'json-formatter':()=>`
+      <div class="tool-box">
+        <div class="field"><label>Paste JSON here</label><textarea id="jf-in" placeholder='{"name":"Craftly","tools":16}' style="min-height:170px;font-family:var(--mono);font-size:.82rem" oninput=""></textarea></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="fmtJ()">Format / Beautify</button>
+          <button class="btn btn-secondary" onclick="minJ()">Minify</button>
+          <button class="btn btn-secondary" onclick="valJ()">Validate</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('jf-in').value='';document.getElementById('jf-out').textContent='';document.getElementById('jf-st').innerHTML=''">Clear</button>
+        </div>
+        <div id="jf-st" style="margin:8px 0"></div>
+        <div class="res-label">Output</div>
+        <div class="res-box mono" id="jf-out" style="min-height:150px"></div>
+        <div class="btn-row"><button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('jf-out').textContent)">Copy Output</button></div>
+      </div>
+      ${faqHTML([{q:'What is JSON?',a:'JavaScript Object Notation — lightweight data format for server-client data exchange.'},{q:'What does Beautify do?',a:'Adds proper indentation and line breaks for human readability.'},{q:'What does Minify do?',a:'Removes all whitespace, producing the smallest possible JSON string.'}])}${rel}`,
+
+    'base64':()=>`
+      <div class="tool-box">
+        <div class="tg-row" id="b64-m">
+          <button class="tg on" onclick="setB('encode',this)">Encode (Text→Base64)</button>
+          <button class="tg" onclick="setB('decode',this)">Decode (Base64→Text)</button>
+        </div>
+        <div class="field"><label id="b64-lbl">Input Text</label><textarea id="b64-in" placeholder="Enter text to encode…" style="min-height:110px" oninput="liveB()"></textarea></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="doB64()">Convert</button>
+          <button class="btn btn-secondary btn-sm" onclick="swapB()">Swap ⇄</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('b64-in').value='';document.getElementById('b64-out').textContent='';document.getElementById('b64-st').innerHTML=''">Clear</button>
+        </div>
+        <div id="b64-st" style="margin:7px 0"></div>
+        <div class="res-label">Output</div>
+        <div class="res-box mono" id="b64-out" style="min-height:90px"></div>
+        <div class="btn-row"><button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('b64-out').textContent)">Copy Output</button></div>
+      </div>
+      ${faqHTML([{q:'What is Base64 used for?',a:'Encoding binary data into ASCII. Common for embedding images, API tokens, and email attachments.'},{q:'Is Base64 encryption?',a:'No. It is encoding, not encryption, and can be easily decoded by anyone.'}])}${rel}`,
+
+    'jwt-decoder':()=>`
+      <div class="tool-box">
+        <div class="field"><label>Paste JWT Token</label><textarea id="jwt-in" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…" style="min-height:80px;font-family:var(--mono);font-size:.8rem;word-break:break-all" oninput="decJWT()"></textarea></div>
+        <div id="jwt-st" style="margin:7px 0"></div>
+        <div id="jwt-out" style="display:none">
+          <div style="margin-bottom:10px"><div class="res-label">Header</div><div class="res-box mono" id="jwt-h"></div></div>
+          <div style="margin-bottom:10px"><div class="res-label">Payload</div><div class="res-box mono" id="jwt-p"></div></div>
+          <div><div class="res-label">Signature</div><div class="res-box mono" id="jwt-s" style="word-break:break-all"></div></div>
+          <p id="jwt-exp" style="margin-top:9px;font-size:.83rem;color:var(--text2)"></p>
+          <div class="btn-row"><button class="btn btn-secondary btn-sm" onclick="copy(document.getElementById('jwt-p').textContent)">Copy Payload</button></div>
+        </div>
+      </div>
+      ${faqHTML([{q:'Is it safe to paste tokens here?',a:'Decoding happens in your browser. Avoid pasting production tokens with sensitive user data.'},{q:'Can I verify signatures?',a:'No — signature verification requires the secret key, which this tool does not handle.'},{q:'What is a JWT?',a:'JSON Web Token used for stateless authentication. A signed token that proves identity without database lookup.'}])}${rel}`,
+
+    'timestamp':()=>`
+      <div class="tool-box">
+        <div style="background:var(--accent-light);border:1.5px solid var(--accent-mid);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span style="font-size:.8rem;color:var(--text2);font-weight:500">Current Unix Timestamp</span>
+          <span style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--accent)" id="ts-live">…</span>
+        </div>
+        <div style="border:1.5px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px">
+          <div class="res-label" style="margin-bottom:8px">Unix Timestamp → Human Date</div>
+          <div class="row2">
+            <div class="field"><label>Timestamp</label><input type="number" id="ts-f" placeholder="1700000000" oninput="tsToD()"/></div>
+            <div class="field" style="display:flex;align-items:flex-end"><div style="width:100%"><label>Unit</label><select id="ts-u" onchange="tsToD()"><option value="s">Seconds</option><option value="ms">Milliseconds</option></select></div></div>
+          </div>
+          <div class="res-box" id="ts-fo">Enter a timestamp above</div>
+        </div>
+        <div style="border:1.5px solid var(--border);border-radius:var(--r);padding:16px">
+          <div class="res-label" style="margin-bottom:8px">Human Date → Unix Timestamp</div>
+          <div class="field"><label>Date & Time</label><input type="datetime-local" id="ts-d" oninput="dToTs()"/></div>
+          <div class="res-box" id="ts-do">Select a date above</div>
+        </div>
+      </div>
+      ${faqHTML([{q:'What is a Unix timestamp?',a:'Seconds since January 1, 1970 00:00:00 UTC. Universal, timezone-independent time representation.'},{q:'Seconds vs milliseconds?',a:"Most server timestamps are in seconds. JavaScript's Date.now() returns milliseconds (1000× larger)."}])}${rel}`,
+  };
+
+  const body=(bodies[toolId]?bodies[toolId]():`<div class="tool-box"><p style="color:var(--text2)">This tool is coming soon!</p></div>`);
+
+  return `<div class="tool-page">
+    <div class="tool-header">${bc}${back}<h1 class="tool-title">${t.name}</h1><p class="tool-sub">${t.desc}</p></div>
+    ${body}
+  </div>`;
+}
+
+/* ─── RENDER ─── */
+function render(){
+  const app=document.getElementById('app');
+  if(view==='home')app.innerHTML=renderHome();
+  else if(view==='cat')app.innerHTML=renderCat(cat);
+  else if(view==='tool')app.innerHTML=renderTool(tool);
+  else if(view==='page')app.innerHTML=renderStatic(tool||cat);
+  if(view==='tool'&&tool==='timestamp')initTS();
+  if(view==='home'||view==='cat'){
+    const hs=document.getElementById('hero-si');
+    if(hs)document.addEventListener('click',e=>{if(!e.target.closest('.hero-search'))closeAll()},{once:true});
+  }
+}
+
+/* ─── TOOL LOGIC ─── */
+let cmpFile=null,rsFile=null,rsOW=1,rsOH=1;
+let sortM='alpha',b64M='encode',gstM='add',pctM='basic',bmiU='metric',ccM='upper';
+
+function dzO(e,el){e.preventDefault();el.classList.add('over')}
+function dzL(el){el.classList.remove('over')}
+function dzD(e,type){
+  e.preventDefault();e.currentTarget.classList.remove('over');
+  const f=e.dataTransfer.files[0];if(!f)return;
+  if(type==='cmp')hCompress(f);
+  else if(type==='p2j')cvtImg(f,'jpg','p2j-out','p2j-dl');
+  else if(type==='j2p')cvtImg(f,'png','j2p-out','j2p-dl');
+  else if(type==='resize')ldResizer(f);
+}
+
+function hCompress(file){
+  if(!file||!file.type.startsWith('image/'))return toast('Please upload an image file');
+  cmpFile=file;
+  const r=new FileReader();
+  r.onload=e=>{document.getElementById('op').src=e.target.result;document.getElementById('os').textContent='Original: '+fmt(file.size);document.getElementById('cmp-res').style.display='block';recompress()};
+  r.readAsDataURL(file);
+}
+function recompress(){
+  if(!cmpFile)return;
+  const q=parseInt(document.getElementById('q-sl').value)/100;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
+      cv.getContext('2d').drawImage(img,0,0);
+      const pb=document.getElementById('pb');pb.style.width='60%';
+      cv.toBlob(blob=>{
+        pb.style.width='100%';
+        const url=URL.createObjectURL(blob);
+        document.getElementById('cp').src=url;
+        const sv=((1-blob.size/cmpFile.size)*100).toFixed(1);
+        document.getElementById('cs').textContent='Compressed: '+fmt(blob.size);
+        document.getElementById('sav').textContent=`✓ ${sv}% smaller — saved ${fmt(cmpFile.size-blob.size)}`;
+        document.getElementById('cdl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='compressed_'+cmpFile.name.replace(/\.[^.]+$/,'')+'.jpg';a.click();toast('Downloaded!')};
+        setTimeout(()=>pb.style.width='0%',800);
+      },'image/jpeg',q);
+    };img.src=e.target.result;
+  };r.readAsDataURL(cmpFile);
+}
+function resetCmp(){cmpFile=null;document.getElementById('cmp-res').style.display='none';document.getElementById('cmp-in').value=''}
+
+function cvtImg(file,fmt2,outId,dlId){
+  if(!file||!file.type.startsWith('image/'))return toast('Please upload an image file');
+  const oe=document.getElementById(outId);oe.style.display='block';
+  const sp=document.getElementById(dlId.replace('-dl','-sp'));
+  const pv=document.getElementById(dlId.replace('-dl','-pv'));
+  if(sp){sp.classList.add('show')}if(pv){pv.style.display='none'}
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
+      const ctx=cv.getContext('2d');
+      if(fmt2==='jpg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height)}
+      ctx.drawImage(img,0,0);
+      cv.toBlob(blob=>{
+        if(sp)sp.classList.remove('show');
+        const url=URL.createObjectURL(blob);
+        if(pv){pv.src=url;pv.style.display=''}
+        document.getElementById(dlId).onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name.replace(/\.[^.]+$/,'')+'.'+fmt2;a.click();toast('Downloaded!')};
+      },fmt2==='jpg'?'image/jpeg':'image/png',fmt2==='jpg'?0.9:undefined);
+    };img.src=e.target.result;
+  };r.readAsDataURL(file);
+}
+
+function ldResizer(file){
+  if(!file||!file.type.startsWith('image/'))return toast('Please upload an image');
+  rsFile=file;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{rsOW=img.width;rsOH=img.height;document.getElementById('rw').value=img.width;document.getElementById('rh').value=img.height;document.getElementById('rs-pv').src=e.target.result;document.getElementById('rs-ctrl').style.display='block'};
+    img.src=e.target.result;
+  };r.readAsDataURL(file);
+}
+function syncAR(a){
+  if(!document.getElementById('ar').checked)return;
+  const ratio=rsOW/rsOH;
+  if(a==='w'){const w=parseInt(document.getElementById('rw').value)||1;document.getElementById('rh').value=Math.round(w/ratio)}
+  else{const h=parseInt(document.getElementById('rh').value)||1;document.getElementById('rw').value=Math.round(h*ratio)}
+}
+function doResize(){
+  if(!rsFile)return;
+  const w=parseInt(document.getElementById('rw').value)||rsOW;
+  const h=parseInt(document.getElementById('rh').value)||rsOH;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      cv.toBlob(blob=>{
+        const url=URL.createObjectURL(blob);document.getElementById('rs-pv').src=url;
+        const dl=document.getElementById('rs-dl');dl.style.display='inline-flex';
+        dl.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=`resized_${w}x${h}.jpg`;a.click();toast(`Resized to ${w}×${h}px!`)};
+      },'image/jpeg',.92);
+    };img.src=e.target.result;
+  };r.readAsDataURL(rsFile);
+}
+
+function wCount(){
+  const t=document.getElementById('wc-in').value;
+  const w=t.trim()===''?0:t.trim().split(/\s+/).length;
+  document.getElementById('wc-w').textContent=w.toLocaleString();
+  document.getElementById('wc-c').textContent=t.length.toLocaleString();
+  document.getElementById('wc-s').textContent=t.split(/[.!?]+/).filter(s=>s.trim()).length;
+  document.getElementById('wc-r').textContent=Math.ceil(w/200)+' min';
+}
+
+function setCC(m,el){ccM=m;document.querySelectorAll('#cc-tgs .tg').forEach(b=>b.classList.remove('on'));el.classList.add('on');autoCC()}
+function autoCC(){
+  const t=document.getElementById('cc-in').value;let o='';
+  if(ccM==='upper')o=t.toUpperCase();
+  else if(ccM==='lower')o=t.toLowerCase();
+  else if(ccM==='title')o=t.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\B\w/g,c=>c.toLowerCase());
+  else if(ccM==='sentence')o=t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+  else if(ccM==='camel')o=t.toLowerCase().replace(/[\s_-]+(\w)/g,(_,c)=>c.toUpperCase());
+  else if(ccM==='snake')o=t.toLowerCase().replace(/[\s-]+/g,'_');
+  document.getElementById('cc-out').textContent=o||'Output appears here…';
+}
+
+function rmDupe(){
+  const ci=document.getElementById('rd-ci').checked,tr=document.getElementById('rd-tr').checked;
+  let lines=document.getElementById('rd-in').value.split('\n');
+  if(tr)lines=lines.map(l=>l.trim());
+  const seen=new Set();
+  const out=lines.filter(l=>{const k=ci?l.toLowerCase():l;if(seen.has(k))return false;seen.add(k);return true});
+  const rm=lines.length-out.length;
+  document.getElementById('rd-out').textContent=out.join('\n');
+  document.getElementById('rd-stat').textContent=`${rm} duplicate${rm!==1?'s':''} removed. ${out.length} unique line${out.length!==1?'s':''}.`;
+}
+
+function setSM(m,el){sortM=m;document.querySelectorAll('[data-s]').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function doSort(){
+  let lines=document.getElementById('ts-in').value.split('\n');
+  if(sortM==='alpha')lines.sort((a,b)=>a.localeCompare(b));
+  else if(sortM==='alpha-r')lines.sort((a,b)=>b.localeCompare(a));
+  else if(sortM==='num')lines.sort((a,b)=>parseFloat(a)-parseFloat(b));
+  else if(sortM==='num-r')lines.sort((a,b)=>parseFloat(b)-parseFloat(a));
+  else if(sortM==='len')lines.sort((a,b)=>a.length-b.length);
+  else if(sortM==='shuf'){for(let i=lines.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lines[i],lines[j]]=[lines[j],lines[i]]}}
+  document.getElementById('ts-out').textContent=lines.join('\n');
+}
+
+function calcAge(){
+  const dob=new Date(document.getElementById('ag-dob').value),ref=new Date(document.getElementById('ag-ref').value);
+  if(!dob||isNaN(dob))return toast('Enter a valid date of birth');
+  let y=ref.getFullYear()-dob.getFullYear(),m=ref.getMonth()-dob.getMonth(),d=ref.getDate()-dob.getDate();
+  if(d<0){m--;d+=new Date(ref.getFullYear(),ref.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  const td=Math.floor((ref-dob)/86400000),h=Math.floor((ref-dob)/3600000);
+  document.getElementById('ag-y').textContent=y;document.getElementById('ag-m').textContent=m;document.getElementById('ag-d').textContent=d;document.getElementById('ag-h').textContent=h.toLocaleString();
+  document.getElementById('ag-sum').textContent=`Total: ${td.toLocaleString()} days · ${h.toLocaleString()} hours`;
+  document.getElementById('ag-res').style.display='block';
+}
+
+function toggleCG(){const s=document.getElementById('gst-r');if(s)document.getElementById('gst-cr').style.display=s.value==='custom'?'block':'none'}
+function setGM(m,el){gstM=m;document.querySelectorAll('#gst-m .tg').forEach(b=>b.classList.remove('on'));el.classList.add('on');calcGST()}
+function calcGST(){
+  const a=parseFloat(document.getElementById('gst-a').value)||0;
+  const rs=document.getElementById('gst-r');
+  const rate=rs.value==='custom'?parseFloat(document.getElementById('gst-c').value)||0:parseFloat(rs.value);
+  if(!a){document.getElementById('gst-res').style.display='none';return}
+  let base,tax,total;
+  if(gstM==='add'){base=a;tax=a*rate/100;total=a+tax}else{total=a;base=a*100/(100+rate);tax=a-base}
+  document.getElementById('gst-ba').textContent='₹'+base.toFixed(2);
+  document.getElementById('gst-ta').textContent='₹'+tax.toFixed(2);
+  document.getElementById('gst-tot').textContent='₹'+total.toFixed(2);
+  document.getElementById('gst-bd').textContent=`CGST (${rate/2}%): ₹${(tax/2).toFixed(2)} + SGST (${rate/2}%): ₹${(tax/2).toFixed(2)}`;
+  document.getElementById('gst-res').style.display='block';
+}
+
+function setPM(m,el){
+  pctM=m;document.querySelectorAll('.tg').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');
+  ['pm-basic','pm-what','pm-change'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  const s=document.getElementById('pm-'+m);if(s)s.style.display='block';
+  const r=document.getElementById('pm-res');if(r)r.style.display='none';
+}
+function calcP(){const p=parseFloat(document.getElementById('pp').value)||0,v=parseFloat(document.getElementById('pv').value)||0;const r=p*v/100;document.getElementById('pa').textContent=r.toFixed(4).replace(/\.?0+$/,'');document.getElementById('pl').textContent=`${p}% of ${v} = ${r.toFixed(2)}`;document.getElementById('pm-res').style.display='block'}
+function calcPW(){const x=parseFloat(document.getElementById('px').value)||0,y=parseFloat(document.getElementById('py').value)||1;const r=(x/y*100).toFixed(2);document.getElementById('pa').textContent=r+'%';document.getElementById('pl').textContent=`${x} is ${r}% of ${y}`;document.getElementById('pm-res').style.display='block'}
+function calcPC(){const f=parseFloat(document.getElementById('pf').value)||0,t=parseFloat(document.getElementById('pt').value)||0;const r=((t-f)/Math.abs(f||1)*100).toFixed(2);const dir=Number(r)>=0?'increase':'decrease';document.getElementById('pa').textContent=Math.abs(r)+'%';document.getElementById('pl').textContent=`${Math.abs(r)}% ${dir} from ${f} to ${t}`;document.getElementById('pm-res').style.display='block'}
+
+function setBU(u,el){bmiU=u;document.querySelectorAll('#bmi-u .tg').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('bm-m').style.display=u==='metric'?'block':'none';document.getElementById('bm-i').style.display=u==='imperial'?'block':'none';document.getElementById('bmi-res').style.display='none'}
+function calcBMI(){
+  let bmi;
+  if(bmiU==='metric'){const kg=parseFloat(document.getElementById('bkg').value)||0,cm=parseFloat(document.getElementById('bcm').value)||1;bmi=kg/((cm/100)**2)}
+  else{const lb=parseFloat(document.getElementById('blb').value)||0,ins=parseFloat(document.getElementById('bin').value)||1;bmi=703*lb/(ins**2)}
+  if(!bmi||bmi<5||bmi>80)return;
+  let cat2,color;
+  if(bmi<18.5){cat2='Underweight';color='var(--accent)'}else if(bmi<25){cat2='Normal Weight ✓';color='var(--green)'}else if(bmi<30){cat2='Overweight';color='var(--amber)'}else{cat2='Obese';color='var(--rose)'}
+  document.getElementById('bv').textContent=bmi.toFixed(1);document.getElementById('bv').style.color=color;
+  document.getElementById('bc-lbl').textContent=cat2;document.getElementById('bmi-res').style.display='block';
+}
+
+function fmtJ(){const r=document.getElementById('jf-in').value.trim();try{document.getElementById('jf-out').textContent=JSON.stringify(JSON.parse(r),null,2);document.getElementById('jf-st').innerHTML='<span class="status ok">✓ Valid JSON — formatted</span>'}catch(e){document.getElementById('jf-st').innerHTML='<span class="status err">✗ '+esc(e.message)+'</span>'}}
+function minJ(){const r=document.getElementById('jf-in').value.trim();try{document.getElementById('jf-out').textContent=JSON.stringify(JSON.parse(r));document.getElementById('jf-st').innerHTML='<span class="status ok">✓ Minified</span>'}catch(e){document.getElementById('jf-st').innerHTML='<span class="status err">✗ '+esc(e.message)+'</span>'}}
+function valJ(){try{JSON.parse(document.getElementById('jf-in').value.trim());document.getElementById('jf-st').innerHTML='<span class="status ok">✓ Valid JSON</span>'}catch(e){document.getElementById('jf-st').innerHTML='<span class="status err">✗ '+esc(e.message)+'</span>'}}
+
+function setB(m,el){b64M=m;document.querySelectorAll('#b64-m .tg').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('b64-lbl').textContent=m==='encode'?'Input Text':'Base64 Input';document.getElementById('b64-in').placeholder=m==='encode'?'Enter text to encode…':'Enter Base64 to decode…'}
+function liveB(){if(document.getElementById('b64-in').value.length<5000)doB64()}
+function doB64(){const i=document.getElementById('b64-in').value;try{if(b64M==='encode'){document.getElementById('b64-out').textContent=btoa(unescape(encodeURIComponent(i)));document.getElementById('b64-st').innerHTML='<span class="status ok">✓ Encoded</span>'}else{document.getElementById('b64-out').textContent=decodeURIComponent(escape(atob(i)));document.getElementById('b64-st').innerHTML='<span class="status ok">✓ Decoded</span>'}}catch(e){document.getElementById('b64-st').innerHTML='<span class="status err">✗ Invalid Base64</span>'}}
+function swapB(){document.getElementById('b64-in').value=document.getElementById('b64-out').textContent;doB64()}
+
+function decJWT(){
+  const tok=document.getElementById('jwt-in').value.trim();
+  const parts=tok.split('.');
+  if(parts.length!==3){document.getElementById('jwt-out').style.display='none';document.getElementById('jwt-st').innerHTML=tok?'<span class="status err">✗ Not a valid JWT — must have 3 dot-separated parts</span>':'';return}
+  try{
+    const dec=p=>{try{return JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g,'+').replace(/_/g,'/'))))),null,2)}catch{return 'Could not decode'}}
+    document.getElementById('jwt-h').textContent=dec(parts[0]);document.getElementById('jwt-p').textContent=dec(parts[1]);document.getElementById('jwt-s').textContent=parts[2];
+    document.getElementById('jwt-out').style.display='block';document.getElementById('jwt-st').innerHTML='<span class="status ok">✓ Valid JWT structure</span>';
+    try{const p=JSON.parse(decodeURIComponent(escape(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')))));if(p.exp){const ex=new Date(p.exp*1000);document.getElementById('jwt-exp').textContent=(ex<new Date()?'⚠️ Expired on ':'✓ Expires ')+ex.toLocaleString()}}catch{}
+  }catch(e){document.getElementById('jwt-st').innerHTML='<span class="status err">✗ '+esc(e.message)+'</span>'}
+}
+
+let tsInt=null;
+function initTS(){
+  clearInterval(tsInt);
+  const upd=()=>{const el=document.getElementById('ts-live');if(el)el.textContent=Math.floor(Date.now()/1000).toLocaleString();else clearInterval(tsInt)};
+  upd();tsInt=setInterval(upd,1000);
+}
+function tsToD(){const v=parseFloat(document.getElementById('ts-f').value);if(isNaN(v))return;const u=document.getElementById('ts-u').value;const d=new Date(u==='s'?v*1000:v);document.getElementById('ts-fo').textContent=`UTC:   ${d.toUTCString()}\nLocal: ${d.toLocaleString()}\nISO:   ${d.toISOString()}`}
+function dToTs(){const v=document.getElementById('ts-d').value;if(!v)return;const d=new Date(v);document.getElementById('ts-do').textContent=`Seconds:      ${Math.floor(d.getTime()/1000).toLocaleString()}\nMilliseconds: ${d.getTime().toLocaleString()}`}
+
+render();
+</script>
+</body>
+</html>
